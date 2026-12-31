@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF2LaTeX: Mathematical OCR automation | Saianuj Sambarapu</title>
+<meta name="description" content="PDF2LaTeX extracts mathematical expressions from PDF documents as LaTeX, running MixTeX ONNX models locally.">
+<link rel="canonical" href="https://trimpu.me/projects/pdf2latex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saianuj Sambarapu">
+<meta property="og:title" content="PDF2LaTeX: Mathematical OCR automation | Saianuj Sambarapu">
+<meta property="og:description" content="PDF2LaTeX extracts mathematical expressions from PDF documents as LaTeX, running MixTeX ONNX models locally.">
+<meta property="og:url" content="https://trimpu.me/projects/pdf2latex/">
+<meta property="og:image" content="https://trimpu.me/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script>document.documentElement.className="js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M5 27V5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 27v-5h5v5m0 0V16h5v11m0 0V7h5v20" fill="var(--fill)" stroke="var(--accent)"/><path d="M5 26C16 25 22 18 26 4" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>Anuj</a>
+<nav aria-label="Main">
+<ul class="nav" id="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/projects/" aria-current="true">Projects</a></li>
+<li><a href="/research/">Research</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Résumé</a></li>
+</ul>
+</nav>
+<button type="button" class="icon-btn" data-theme-toggle hidden><span>Theme</span></button>
+<button type="button" class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<div class="page-head">
+<p class="crumb"><a href="/projects/">All projects</a></p>
+<h1>PDF2LaTeX</h1>
+<p class="lede">A tool for getting formulas out of PDF documents and into LaTeX, without retyping them.</p>
+<p class="tags mono">MixTeX ONNX, React, Flask, Streamlit</p>
+<div class="actions"><a class="btn primary" href="https://github.com/Trimpu/PDF2LATEX">View the code on GitHub</a></div>
+</div>
+<section class="section margin">
+<div class="side"><h2>Problem</h2></div>
+<div><p>A formula in a PDF usually can't be copied as LaTeX. Selecting it tends to give scrambled characters, so people retype it by hand, one brace at a time.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Why build it</h2></div>
+<div><p>To make reusing a formula a matter of drawing a box and copying the result, while keeping the documents on your own machine.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>What it builds on</h2><p>Credit where it is due.</p></div>
+<div><p>PDF2LaTeX is built on <a href="https://github.com/RQLuo/MixTeX-Latex-OCR">MixTeX</a>, an open-source formula OCR project by RQLuo. The recognition models, the desktop app and the Streamlit demo come from MixTeX.</p>
+<p>What this repository adds is the PDF workflow: a React viewer with region selection and a Flask REST API that serves recognition to it.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>How it works</h2></div>
+<div><ol class="flow"><li><div><b>Open a PDF</b><span>In the React viewer.</span></div></li><li><div><b>Select a formula</b><span>The selected area is captured from the rendered page as an image.</span></div></li><li><div><b>Send it to the API</b><span>The image goes to a local Flask service.</span></div></li><li><div><b>Recognise it</b><span>MixTeX encodes the image and decodes LaTeX token by token.</span></div></li><li><div><b>Copy the result</b><span>The LaTeX appears in a panel beside the document.</span></div></li></ol></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Architecture</h2></div>
+<div><div class="arch" role="group" aria-label="PDF2LaTeX architecture"><div><b>React PDF viewer</b><span>Rendering, region selection, result panel</span></div><p>↓ POST /api/ocr/extract</p><div><b>Flask API</b><span>Decodes and preprocesses the image; reports model health</span></div><p>↓ function calls</p><div><b>MixTeX on ONNX Runtime</b><span>Encoder and decoder models loaded from disk</span></div></div></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Implementation</h2></div>
+<div><ul>
+<li>The API accepts a base64 image and offers three preprocessing levels.</li>
+<li>Images are padded to 448 × 448 to match the model's input.</li>
+<li>Decoding stops at an end token, a length limit, or when the output starts repeating itself.</li>
+<li>The repository also contains MixTeX's desktop (clipboard) and Streamlit interfaces.</li>
+</ul></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Engineering decisions</h2></div>
+<div><h3>Local inference instead of a cloud API</h3>
+<p>Recognition works offline once everything is installed. The cost is a large download: the model files are roughly 500 MB, stored with Git LFS.</p>
+<h3>A separate service for recognition</h3>
+<p>The model runs in Python, so the viewer talks to a small local service that loads it once at startup.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Results</h2></div>
+<div><p>I haven't published accuracy or speed measurements for this project.</p></div>
+</section>
+</article>
+<p class="section">Next project: <a href="/projects/lingowave/">LingoWave</a>, multilingual speech translation.</p>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<h2>Get in touch</h2>
+<p><a class="email" href="mailto:ssaianuj2004@gmail.com">ssaianuj2004@gmail.com</a></p>
+<ul>
+<li><a href="https://github.com/Trimpu">GitHub</a></li>
+<li><a href="https://linkedin.com/in/saianuj-sambarapu-898234276">LinkedIn</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Download résumé (PDF)</a></li>
+<li><a href="/contact/">All contact details</a></li>
+</ul>
+<small>Saianuj Sambarapu, Hyderabad, India</small>
+</div>
+</footer>
+</body>
+</html>

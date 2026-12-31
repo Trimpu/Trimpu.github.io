@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathVizAI: AI-powered mathematical visualization | Saianuj Sambarapu</title>
+<meta name="description" content="MathVizAI turns mathematical expressions from textbook PDFs into Manim animations using OCR and a large language model.">
+<link rel="canonical" href="https://trimpu.me/projects/mathvizai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saianuj Sambarapu">
+<meta property="og:title" content="MathVizAI: AI-powered mathematical visualization | Saianuj Sambarapu">
+<meta property="og:description" content="MathVizAI turns mathematical expressions from textbook PDFs into Manim animations using OCR and a large language model.">
+<meta property="og:url" content="https://trimpu.me/projects/mathvizai/">
+<meta property="og:image" content="https://trimpu.me/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script>document.documentElement.className="js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M5 27V5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 27v-5h5v5m0 0V16h5v11m0 0V7h5v20" fill="var(--fill)" stroke="var(--accent)"/><path d="M5 26C16 25 22 18 26 4" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>Anuj</a>
+<nav aria-label="Main">
+<ul class="nav" id="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/projects/" aria-current="true">Projects</a></li>
+<li><a href="/research/">Research</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Résumé</a></li>
+</ul>
+</nav>
+<button type="button" class="icon-btn" data-theme-toggle hidden><span>Theme</span></button>
+<button type="button" class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<div class="page-head">
+<p class="crumb"><a href="/projects/">All projects</a></p>
+<h1>MathVizAI</h1>
+<p class="lede">MathVizAI converts mathematical expressions from textbook images into visual explanations and animations: integrals, curves, Riemann sums.</p>
+<p class="tags mono">MixTeX OCR, LLM code generation, Manim, Flask, React</p>
+<div class="actions"><a class="btn primary" href="https://github.com/Trimpu/MathVizAI">View the code on GitHub</a></div>
+</div>
+<section class="section margin">
+<div class="side"><h2>Problem</h2></div>
+<div><p>A printed textbook can show one finished diagram, but many ideas are about change: rectangles getting thinner, a curve being traced, an area filling up. Animating that by hand in Manim means writing and debugging Python for each expression.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Why build it</h2></div>
+<div><p>The aim is to shorten the distance between reading a formula and seeing what it means, so the person studying doesn't need to write any animation code.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>How it works</h2><p>From a selection on the page to a video in the same window.</p></div>
+<div><ol class="flow"><li><div><b>Open a PDF</b><span>The React viewer renders the textbook.</span></div></li><li><div><b>Select a region</b><span>Drag a box around the expression.</span></div></li><li><div><b>Read the maths</b><span>MixTeX, an OCR model for formulas, turns the image into LaTeX.</span></div></li><li><div><b>Write the scene</b><span>A large language model receives the content and an analysis of it, and returns Python code for a Manim scene.</span></div></li><li><div><b>Render and watch</b><span>Manim renders an MP4, which plays over the page.</span></div></li></ol></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Architecture</h2></div>
+<div><div class="arch" role="group" aria-label="MathVizAI architecture"><div><b>React frontend</b><span>PDF viewer, region selection, video player</span></div><p>↓ REST over HTTP</p><div><b>Flask API</b><span>Routes for extraction, generation, status and video files</span></div><p>↓ service calls</p><div><b>OCR service</b><span>MixTeX encoder and decoder on ONNX Runtime</span></div><div><b>AI service</b><span>Prompting, response cleanup and a cache of generated code</span></div><div><b>Manim service</b><span>Quality settings, rendering and locating the output file</span></div></div><p class="tags">The last three are separate modules behind the same API.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Implementation</h2></div>
+<div><ul>
+<li>Selected regions are padded to 448 × 448 before recognition.</li>
+<li>Content is classified (integral, derivative, sum and so on) so the prompt can ask for suitable visuals.</li>
+<li>The prompt asks for visuals first and symbols second: draw the axes and curve, show the approximation, refine it, then introduce the notation.</li>
+<li>The model is called through an OpenAI-compatible client. The public code is configured for GPT-5.</li>
+</ul></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Engineering decisions</h2></div>
+<div><h3>Generated code doesn't always run</h3>
+<p>The prompt constrains the model tightly: a named scene class, specific animation calls and known problem APIs ruled out. Markdown fences are stripped, and if a LaTeX scene contains no animation at all, a short default one is added.</p>
+<h3>Model calls are slow and repeatable</h3>
+<p>Generated code is cached, so asking for the same thing again can skip the model.</p>
+<h3>A limit worth knowing</h3>
+<p>The public version executes the generated Python inside the server process. That is a risk even for local use, and it needs sandboxing before being offered to other people.</p>
+<p class="note">The paper also describes building animations in segments and regenerating only a segment that fails. The public repository generates a single script, so treat the paper as the description of the evaluated design.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Results</h2><p>From the project's evaluation.</p></div>
+<div><dl class="defs">
+<dt>Expressions evaluated</dt><dd>42</dd>
+<dt>Average rendering time</dt><dd>About 3.85 seconds</dd>
+<dt>Script-to-render success</dt><dd>75.0% of generated scripts</dd>
+<dt>Expression coverage</dt><dd>66.7% of detected expressions</dd>
+</dl><p><a href="/research/">The paper's reported metrics</a></p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Screenshots</h2><p>From the running application. Select one to open it full size.</p></div>
+<div><div class="shots">
+<figure><a href="/assets/img/mathvizai-pdf-viewer.webp"><img src="/assets/img/mathvizai-pdf-viewer.webp" width="1366" height="646" loading="lazy" alt="Textbook PDF page about areas between curves open in the MathVizAI viewer"></a><figcaption>Reading a textbook in the viewer</figcaption></figure>
+<figure><a href="/assets/img/mathvizai-ocr-mode.webp"><img src="/assets/img/mathvizai-ocr-mode.webp" width="1366" height="646" loading="lazy" alt="A box drawn around a problem statement on the page"></a><figcaption>Selecting a problem</figcaption></figure>
+<figure><a href="/assets/img/mathvizai-video-gen.webp"><img src="/assets/img/mathvizai-video-gen.webp" width="1366" height="646" loading="lazy" alt="OCR result panel showing extracted LaTeX with Visualize and Copy buttons"></a><figcaption>Extracted LaTeX, ready to visualize. The OCR isn't perfect.</figcaption></figure>
+<figure><a href="/assets/img/mathvizai-animation.webp"><img src="/assets/img/mathvizai-animation.webp" width="1366" height="646" loading="lazy" alt="Video dialog playing an animation titled Visualizing the Integral"></a><figcaption>The rendered animation</figcaption></figure>
+</div></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Publication</h2></div>
+<div><article class="cite">
+<h3>MathVizAI: An AI-Powered System for Context-Aware Mathematical Visualization from Textbooks</h3>
+<p>Saianuj Sambarapu, Naroju Siddhartha, Dharavath Praveen, S. Shyam Sunder Rao, Battula Balnarsaiah</p>
+<p><em>International Journal for Multidisciplinary Research (IJFMR)</em>, Volume 8, Issue 2, March–April 2026</p>
+<p class="mono">DOI: <a href="https://doi.org/10.36948/ijfmr.2026.v08i02.73655">10.36948/ijfmr.2026.v08i02.73655</a></p>
+<div class="actions">
+<a class="btn primary" href="https://doi.org/10.36948/ijfmr.2026.v08i02.73655">Read the paper</a>
+<a class="btn" href="https://www.ijfmr.com/papers/2026/2/73655.pdf">Open the PDF on IJFMR</a>
+</div>
+</article></div>
+</section>
+</article>
+<p class="section">Next project: <a href="/projects/pdf2latex/">PDF2LaTeX</a>, mathematical ocr automation.</p>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<h2>Get in touch</h2>
+<p><a class="email" href="mailto:ssaianuj2004@gmail.com">ssaianuj2004@gmail.com</a></p>
+<ul>
+<li><a href="https://github.com/Trimpu">GitHub</a></li>
+<li><a href="https://linkedin.com/in/saianuj-sambarapu-898234276">LinkedIn</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Download résumé (PDF)</a></li>
+<li><a href="/contact/">All contact details</a></li>
+</ul>
+<small>Saianuj Sambarapu, Hyderabad, India</small>
+</div>
+</footer>
+</body>
+</html>

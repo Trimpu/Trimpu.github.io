@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Saianuj Sambarapu</title>
+<meta name="description" content="MathVizAI, a paper on context-aware mathematical visualization from textbooks, published in IJFMR, 2026.">
+<link rel="canonical" href="https://trimpu.me/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saianuj Sambarapu">
+<meta property="og:title" content="Research | Saianuj Sambarapu">
+<meta property="og:description" content="MathVizAI, a paper on context-aware mathematical visualization from textbooks, published in IJFMR, 2026.">
+<meta property="og:url" content="https://trimpu.me/research/">
+<meta property="og:image" content="https://trimpu.me/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/stix-two-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script>document.documentElement.className="js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27h22M5 27V5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 27v-5h5v5m0 0V16h5v11m0 0V7h5v20" fill="var(--fill)" stroke="var(--accent)"/><path d="M5 26C16 25 22 18 26 4" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>Anuj</a>
+<nav aria-label="Main">
+<ul class="nav" id="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/research/" aria-current="page">Research</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Résumé</a></li>
+</ul>
+</nav>
+<button type="button" class="icon-btn" data-theme-toggle hidden><span>Theme</span></button>
+<button type="button" class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+<h1>Research</h1>
+<p class="lede">One co-authored journal article, published in 2026.</p>
+</div>
+<article class="cite">
+<h2>MathVizAI: An AI-Powered System for Context-Aware Mathematical Visualization from Textbooks</h2>
+<p>Saianuj Sambarapu, Naroju Siddhartha, Dharavath Praveen, S. Shyam Sunder Rao, Battula Balnarsaiah</p>
+<p><em>International Journal for Multidisciplinary Research (IJFMR)</em>, Volume 8, Issue 2, March–April 2026</p>
+<p class="mono">DOI: <a href="https://doi.org/10.36948/ijfmr.2026.v08i02.73655">10.36948/ijfmr.2026.v08i02.73655</a></p>
+<div class="actions">
+<a class="btn primary" href="https://doi.org/10.36948/ijfmr.2026.v08i02.73655">Read the paper</a>
+<a class="btn" href="https://www.ijfmr.com/papers/2026/2/73655.pdf">Open the PDF on IJFMR</a>
+</div>
+</article>
+<section class="section margin">
+<div class="side"><h2>What the paper covers</h2><p>A summary written for this site, not the journal's abstract.</p></div>
+<div><p>Textbook mathematics is static, and animating it by hand takes scripting skill and time. The paper presents a pipeline that extracts an expression from a scanned page or PDF, uses a large language model with the surrounding text to plan an explanation, translates that plan into Manim code, and checks it before rendering.</p>
+<p>It was tested on 42 expressions, focused on algebra, coordinate geometry and introductory calculus.</p></div>
+</section>
+<section class="section margin">
+<div class="side"><h2>Reported results</h2><p>The metrics measure the pipeline, not how much anyone learns.</p></div>
+<div><div class="scroll"><table>
+<thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">What it measures</th></tr></thead>
+<tbody>
+<tr><th scope="row">Expression coverage</th><td class="num">66.7%</td><td>Detected expressions that became valid visualizations</td></tr>
+<tr><th scope="row">Script-to-render success</th><td class="num">75.0%</td><td>Generated scripts that rendered</td></tr>
+<tr><th scope="row">First-pass success</th><td class="num">68.8%</td><td>Scripts that rendered without regeneration</td></tr>
+<tr><th scope="row">Regeneration recovery</th><td class="num">20.0%</td><td>Failed renders fixed by regenerating</td></tr>
+<tr><th scope="row">Semantic preservation proxy</th><td class="num">8.3%</td><td>A strict rule-based lower bound on symbol-to-visual consistency, not a correctness score</td></tr>
+</tbody></table></div>
+<p>The paper also lists its limits, including a narrow range of topics, dependence on OCR quality and no study with learners.</p>
+<p>The paper is published under CC BY-SA 4.0. <a href="/projects/mathvizai/">See the MathVizAI project page</a>.</p></div>
+</section>
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<h2>Get in touch</h2>
+<p><a class="email" href="mailto:ssaianuj2004@gmail.com">ssaianuj2004@gmail.com</a></p>
+<ul>
+<li><a href="https://github.com/Trimpu">GitHub</a></li>
+<li><a href="https://linkedin.com/in/saianuj-sambarapu-898234276">LinkedIn</a></li>
+<li><a href="/Saianuj-Sambarapu-Resume.pdf" download>Download résumé (PDF)</a></li>
+<li><a href="/contact/">All contact details</a></li>
+</ul>
+<small>Saianuj Sambarapu, Hyderabad, India</small>
+</div>
+</footer>
+</body>
+</html>

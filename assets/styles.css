@@ -1,0 +1,154 @@
+@font-face{font-family:"STIX Two Text";src:url(fonts/stix-two-text-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"STIX Two Text";src:url(fonts/stix-two-text-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"STIX Two Text";src:url(fonts/stix-two-text-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+/* Light: textbook paper. Dark: blueprint. One accent, tuned per theme. */
+:root{color-scheme:light;--bg:#f3f5f8;--surface:#fff;--ink:#131a2b;--muted:#4a546a;--rule:#cbd2df;--grid:#e3e7ef;--accent:#1d3fc4;--on-accent:#fff;--fill:rgba(29,63,196,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1730;--surface:#132043;--ink:#e9eef9;--muted:#a9b6d2;--rule:#2c3d68;--grid:#1a2950;--accent:#8db2ff;--on-accent:#0b1430;--fill:rgba(141,178,255,.18)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1730;--surface:#132043;--ink:#e9eef9;--muted:#a9b6d2;--rule:#2c3d68;--grid:#1a2950;--accent:#8db2ff;--on-accent:#0b1430;--fill:rgba(141,178,255,.18)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Plex Sans",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.75rem)}
+h2{font-size:clamp(1.65rem,3.2vw,2.25rem)}
+h3{font-size:1.3rem}
+p,ul,ol,dl,figure{margin:0 0 1.1em}
+p,li,dd{max-width:68ch}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg{max-width:100%;height:auto}
+.mono,code,kbd{font-family:"Plex Mono",ui-monospace,monospace;font-size:.86em}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:.5rem}
+
+/* Header */
+.site-head{border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;gap:1rem;min-height:4.25rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font:600 1.25rem "STIX Two Text",serif;margin-right:auto}
+.brand svg{width:1.9rem;height:1.9rem}
+.nav{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav a{display:inline-block;padding:.5rem 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-width:2.75rem;height:2.75rem;padding:0 .7rem;background:none;border:1px solid var(--rule);border-radius:3px;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--accent)}
+.menu-btn{display:none}
+@media (max-width:720px){
+  .js .menu-btn{display:inline-flex;order:3}
+  .nav{order:4;width:100%;flex-wrap:wrap;gap:.25rem 1.25rem;padding-bottom:.75rem}
+  .js .nav{display:none;flex-direction:column;gap:0}
+  .js .nav.open{display:flex}
+  .js .nav a{display:block;padding:.75rem 0}
+}
+
+/* Buttons */
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 0}
+.btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:.5rem 1.15rem;border:1px solid var(--accent);border-radius:3px;text-decoration:none;font-weight:600;font-size:.98rem}
+.btn:hover{background:var(--fill)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+
+/* Margin-note layout: metadata sits in the margin like a textbook */
+.section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
+.margin{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem 3rem}
+.margin>.side{color:var(--muted);font-size:.95rem}
+.margin>.side h2{color:var(--ink);font-size:1.6rem;margin-bottom:.6rem}
+@media (max-width:820px){.margin{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.55;color:var(--muted)}
+.page-head{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,4vw,3rem)}
+.page-head h1{margin-bottom:1.25rem;font-size:clamp(2.25rem,5.5vw,3.75rem)}
+.crumb{font-size:.95rem;margin-bottom:1rem}
+
+/* Hero and the Riemann plate */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem;align-items:center;padding:clamp(2.5rem,6vw,5rem) 0}
+.hero h1{margin-bottom:1rem}
+.hero .headline{font:400 italic clamp(1.3rem,2.4vw,1.7rem)/1.35 "STIX Two Text",serif;margin-bottom:1rem}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.plate{margin:0;background:var(--surface);border:1px solid var(--rule);padding:1.25rem}
+.plate svg{display:block;width:100%}
+.plate .axis{stroke:var(--ink);stroke-width:1.25;fill:none}
+.plate .gridline{stroke:var(--grid);stroke-width:1}
+.plate .curve{stroke:var(--accent);stroke-width:2.5;fill:none}
+.plate rect.bar{fill:var(--fill);stroke:var(--accent);stroke-width:1}
+.plate text{fill:var(--muted);font:12px "Plex Mono",monospace}
+.plate .controls{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;margin-top:.75rem}
+.plate input[type=range]{width:100%;accent-color:var(--accent);min-height:2rem}
+.plate output{min-width:4ch;text-align:right}
+.readout{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.5rem 0 0}
+.plate math{font-size:1.15rem}
+.plate figcaption{color:var(--muted);font-size:.92rem;margin-top:.75rem;border-top:1px solid var(--rule);padding-top:.75rem}
+.no-js .plate .controls{display:none}
+
+/* Project index */
+.index{list-style:none;margin:0;padding:0}
+.index>li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--rule);max-width:none}
+.index>li:first-child{padding-top:0}
+.index h2,.index h3{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.4rem}
+.index h2 a,.index h3 a{color:var(--ink);text-decoration:none}
+.index h2 a::after,.index h3 a::after{content:"";position:absolute;inset:0}
+.index>li:hover h2 a,.index>li:hover h3 a{color:var(--accent)}
+.index p{margin-bottom:.5rem}
+.index .stack{color:var(--muted);margin:0}
+.glyph{width:100%;color:var(--muted)}
+.glyph *{vector-effect:non-scaling-stroke}
+.glyph .a{stroke:var(--accent);fill:none;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.glyph .f{fill:var(--fill);stroke:none}
+.glyph .l{stroke:currentColor;fill:none}
+.glyph text{fill:var(--ink);font:13px "Plex Mono",monospace}
+@media (prefers-reduced-motion:no-preference){
+  .index>li:hover .glyph .a,.index>li:focus-within .glyph .a{animation:draw .9s ease-out}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @view-transition{navigation:auto}
+  html{scroll-behavior:smooth}
+}
+@media (max-width:640px){.index>li{grid-template-columns:minmax(0,1fr)}.index .glyph{max-width:13rem;order:-1}}
+
+/* Lists, tables, diagrams */
+.defs{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:0 2rem;margin:0}
+.defs dt,.defs dd{margin:0;padding:.85rem 0;border-top:1px solid var(--rule)}
+.defs dt{font-weight:600}
+@media (max-width:560px){.defs{grid-template-columns:minmax(0,1fr)}.defs dt{padding-bottom:0}.defs dd{border:0;padding-top:.25rem}}
+.flow{list-style:none;padding:0;margin:0 0 1.5rem;counter-reset:s}
+.flow li{counter-increment:s;position:relative;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:1rem;padding-bottom:1.25rem;max-width:none}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--accent);border-radius:50%;font:400 .9rem "Plex Mono",monospace;background:var(--bg)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:1.125rem;top:2.25rem;bottom:0;border-left:1px solid var(--rule)}
+.flow b{display:block}
+.flow span{color:var(--muted)}
+.arch{display:grid;gap:.5rem;margin:0 0 1rem}
+.arch div{background:var(--surface);border:1px solid var(--rule);padding:.9rem 1rem}
+.arch div b{display:block}
+.arch div span{color:var(--muted);font-size:.95rem}
+.arch p{margin:0;text-align:center;color:var(--accent);font:400 .85rem "Plex Mono",monospace;max-width:none}
+.scroll{overflow-x:auto;margin-bottom:1.1em}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+caption{text-align:left;color:var(--muted);padding-bottom:.6rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-top:1px solid var(--rule)}
+td.num{font-family:"Plex Mono",monospace;white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem}
+.shots figure{margin:0}
+.shots a{display:block;border:1px solid var(--rule)}
+.shots img{display:block;width:100%}
+.shots figcaption{color:var(--muted);font-size:.95rem;margin-top:.5rem}
+.cite{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:clamp(1.25rem,3vw,2rem)}
+.cite h2,.cite h3{margin-bottom:.75rem}
+.cite .actions{margin-top:1.25rem}
+.note{border-left:2px solid var(--accent);padding-left:1rem;color:var(--muted)}
+.tags{color:var(--muted)}
+
+/* Footer: contact on every page */
+.site-foot{border-top:1px solid var(--rule);padding:3.5rem 0 3rem;background:var(--surface)}
+.site-foot h2{margin-bottom:.75rem}
+.site-foot .email{font:400 clamp(1.25rem,3.5vw,2rem) "STIX Two Text",serif}
+.site-foot ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.site-foot small{display:block;color:var(--muted);margin-top:2rem}
+@media print{.site-head,.site-foot,.actions,.controls{display:none}}
+/* Case studies read as one document, so their sections sit closer together */
+article .section{padding:clamp(2.25rem,4vw,3.25rem) 0}
+.cite h2,.cite h3{font-size:clamp(1.25rem,3vw,1.75rem)}
