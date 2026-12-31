@@ -62,7 +62,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 <nav aria-label="Main">
 <ul class="nav" id="nav">
 ${NAV.map(([href, name]) => `<li><a href="${href}"${current(href)}>${name}</a></li>`).join("\n")}
-<li><a href="${RESUME}" download>Résumé</a></li>
+<li><a href="${RESUME}" download>Resume</a></li>
 </ul>
 </nav>
 <button type="button" class="icon-btn" data-theme-toggle hidden><span>Theme</span></button>
@@ -79,7 +79,7 @@ ${body}
 <ul>
 <li><a href="${GITHUB}">GitHub</a></li>
 <li><a href="${LINKEDIN}">LinkedIn</a></li>
-<li><a href="${RESUME}" download>Download résumé (PDF)</a></li>
+<li><a href="${RESUME}" download>Download resume (PDF)</a></li>
 <li><a href="/contact/">All contact details</a></li>
 </ul>
 <small>Saianuj Sambarapu, Hyderabad, India</small>

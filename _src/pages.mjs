@@ -60,7 +60,7 @@ export default [
 <p class="lede">I go by Anuj. I'm an AI/ML engineering graduate in Hyderabad who builds practical AI applications, where models, APIs, mathematics and backend code have to work together.</p>
 <div class="actions">
 <a class="btn primary" href="/projects/">See my projects</a>
-<a class="btn" href="${RESUME}" download>Download résumé</a>
+<a class="btn" href="${RESUME}" download>Download resume</a>
 <a class="btn" href="${GITHUB}">GitHub</a>
 </div>
 </div>
@@ -135,7 +135,7 @@ ${emailRow}
 <dt>GitHub</dt><dd><a href="${GITHUB}">github.com/Trimpu</a></dd>
 <dt>LinkedIn</dt><dd><a href="${LINKEDIN}">saianuj-sambarapu</a></dd>
 <dt>Website</dt><dd><a href="${SITE}/">trimpu.me</a></dd>
-<dt>Résumé</dt><dd><a href="${RESUME}" download>Download PDF</a></dd>
+<dt>Resume</dt><dd><a href="${RESUME}" download>Download PDF</a></dd>
 <dt>Location</dt><dd>Hyderabad, India</dd>
 </dl></section>`,
   },
